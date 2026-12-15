@@ -6,6 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ $title ?? 'Akarasa' }}</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/insos-akarasa-logo.png') }}">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
@@ -103,10 +104,12 @@
         {{-- LOGO & TOGGLE MOBILE --}}
         <div class="flex items-center justify-between">
             <a href="{{ $dashboardUrl }}" class="flex items-center gap-3 px-1">
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#b9dc68] text-xl text-[#174638]">
-                    🌱
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1.5 shadow-xs">
+                    <img src="{{ asset('images/insos-akarasa-logo.png') }}"
+                         alt="Logo Akarasa"
+                         class="h-full w-full object-contain">
                 </span>
-                <span class="text-xl font-bold tracking-wide">
+                <span class="text-xl font-bold tracking-wide text-white">
                     Akarasa
                 </span>
             </a>
@@ -141,7 +144,8 @@
                     Katalog Tanaman
                 </a>
 
-                                <a href="{{ route('penanam.index') }}"
+                {{-- KEBUNKU --}}
+                <a href="{{ route('penanam.index') }}"
                    class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition
                    {{ request()->routeIs('penanam.*', 'kebun.*', 'tanaman-ditanam.*') ? 'bg-[#315e50] font-semibold text-white' : 'text-emerald-100 hover:bg-[#285447]' }}">
                     <span>⌂</span>
