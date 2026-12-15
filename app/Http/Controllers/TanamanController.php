@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Tanaman;
+use App\Models\TanamanDitanam;
 use Illuminate\View\View;
 
 class TanamanController extends Controller
